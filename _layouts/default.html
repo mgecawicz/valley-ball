@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<style>
+  :root { color-scheme: light dark; --ink: #2b2118; --paper: #f5efe6; --brass: #a8761f; --rule: #2b211822; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eee4d6; --paper: #1c1712; --brass: #d9a54a; --rule: #eee4d622; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 64px; }
+  .brand { font: 700 26px/1.2 ui-serif, "New York", Georgia, serif; color: var(--ink); text-decoration: none; }
+  .tag { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: .25em; color: var(--brass); }
+  h1, h2 { font-family: ui-serif, "New York", Georgia, serif; line-height: 1.2; }
+  h1 { font-size: 40px; margin: 40px 0 16px; }
+  h2 { font-size: 22px; margin: 32px 0 6px; }
+  a { color: var(--brass); }
+  nav { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; }
+  nav a { margin-right: 20px; }
+  footer { margin-top: 10px; font-size: 13px; opacity: .6; }
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="{{ '/' | relative_url }}">Valley Ball</a><span class="tag">FOLD · TILT · ROLL</span></header>
+{% if page.title %}<h1>{{ page.title }}</h1>{% endif %}
+{{ content }}
+<nav><a href="{{ '/' | relative_url }}">Support</a><a href="{{ '/privacy.html' | relative_url }}">Privacy Policy</a><a href="{{ '/terms.html' | relative_url }}">Terms of Use</a></nav>
+<footer>© 2026 MKGZ LLC</footer>
+</main>
+</body>
+</html>
